@@ -1,0 +1,2581 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Práctica para prueba teórica de manejo</title>
+    <!-- Font Awesome para íconos sociales -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 0;
+        transition:
+          background 0.5s,
+          color 0.5s;
+      }
+      h1 {
+        text-align: center;
+        padding: 20px;
+        background: #333;
+        color: #fff;
+      }
+      #timer,
+      #score {
+        font-size: 20px;
+        text-align: center;
+        margin: 10px;
+      }
+      #timer {
+        color: #c62828;
+      }
+      #quiz {
+        padding: 20px;
+      }
+      .pregunta {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px auto;
+        max-width: 600px;
+      }
+      .opcion {
+        display: block;
+        padding: 15px;
+        margin: 10px auto;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+        text-align: center;
+        color: #fff;
+        max-width: 400px;
+      }
+      .rojo {
+        background: #e53935;
+      }
+      .verde {
+        background: #43a047;
+      }
+      .azul {
+        background: #1e88e5;
+      }
+      .correcto {
+        background: #c8e6c9;
+        color: #2e7d32;
+        padding: 10px;
+        margin-top: 10px;
+        text-align: center;
+      }
+      .incorrecto {
+        background: #ffcdd2;
+        color: #c62828;
+        padding: 10px;
+        margin-top: 10px;
+        text-align: center;
+      }
+      #final {
+        text-align: center;
+        font-size: 22px;
+        margin-top: 20px;
+      }
+      button {
+        margin: 10px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background: #ff9800;
+        color: #fff;
+        font-size: 16px;
+      }
+      button:hover {
+        background: #f57c00;
+      }
+
+      /* Ads */
+      #ads {
+        text-align: center;
+        margin: 20px;
+      }
+      #ads img {
+        width: 100%;
+        max-width: 600px;
+        height: 300px;
+        object-fit: contain;
+        background: #000;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        transition: opacity 1s ease-in-out;
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(90deg, #1e88e5, #43a047, #e53935);
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+        margin-top: 30px;
+      }
+      footer .social-icons {
+        margin-top: 10px;
+      }
+      footer .social-icons a {
+        margin: 0 8px;
+        color: #fff;
+        font-size: 24px;
+        text-decoration: none;
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transition:
+          background 0.3s,
+          transform 0.3s;
+      }
+      footer .social-icons a:hover {
+        background: rgba(255, 255, 255, 0.5);
+        transform: scale(1.1);
+      }
+
+      /* Dark theme */
+      body.dark {
+        background: #121212;
+        color: #eee;
+      }
+      body.dark h1 {
+        background: #000;
+        color: #eee;
+      }
+      body.dark .pregunta {
+        background: #1e1e1e;
+        color: #eee;
+      }
+      body.dark footer {
+        background: linear-gradient(90deg, #000, #333, #555);
+      }
+      body.dark #timer {
+        color: #ff5252;
+      }
+
+      @media (max-width: 768px) {
+        .pregunta {
+          width: 95%;
+        }
+        .opcion {
+          width: 90%;
+        }
+        #ads img {
+          height: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🚦 Práctica de examen para futuro conductor 🛑</h1>
+    <h2 div style="text-align: center"></div>Presentado por: clases-de-manejo-personalizadas.com</h2>
+    <h3 div style="text-align: center"></div>Incluye función adicional, para personas iletradas</h3>
+    <div style="text-align: center">
+      <label for="manual">Selecciona el tipo de examen:</label>
+      <select id="manual">
+        <option value="auto">Automóvil 🚗</option>
+        <option value="moto">Motocicleta 🏍️</option>
+        <option value="transporte_público">Tipo C 🚕 🚌</option>
+      </select>
+      <button onclick="iniciarExamen()">Iniciar Examen</button>
+      <button onclick="toggleTheme()">Cambiar Tema</button>
+    </div>
+
+    <div id="timer"></div>
+    <div id="score"></div>
+    <div id="quiz"></div>
+    <div id="final"></div>
+
+    <!-- Ads section -->
+    <div id="ads">
+      <img id="adImage" src="clases_manejo.jpg" alt="Ad 1" />
+    </div>
+
+    <footer>
+      <div>Designed by: Josbrevar07 ©</div>
+
+      <div class="social-icons">
+        <a href="https://walink.co/341b8e" title="WhatsApp"
+          ><i class="fab fa-whatsapp"></i
+        ></a>
+        <a href="https://www.instagram.com/josbrevar07/" title="Instagram"
+          ><i class="fab fa-instagram"></i
+        ></a>
+        <a href="https://www.facebook.com/josue.brenesvargas" title="Facebook"
+          ><i class="fab fa-facebook"></i
+        ></a>
+        <a href="https://www.youtube.com/@josbrevar0773" title="YouTube"
+          ><i class="fab fa-youtube"></i
+        ></a>
+        <a href="https://clases-de-manejo-personalizadas.com/" title="Twitter"
+          ><i class="fab fa-chrome"></i
+        ></a>
+      </div>
+      <strong
+        >Ejercicio en línea creado y diseñado en Santiago de Puriscal, San José,
+        Costa Rica.</strong
+      >
+    </footer>
+
+    <script>
+      // Banco de preguntas
+      const banco = {
+        auto: [
+          {
+            pregunta: "¿Velocidad máxima en zona urbana?",
+            opciones: ["40 km/h", "50 km/h", "60 km/h"],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Qué significa línea amarilla continua?",
+            opciones: [
+              "Prohibido adelantar",
+              "Zona escolar",
+              "Carril exclusivo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es el propósito central de la conducción segura según el manual?",
+            opciones: [
+              "Encender el motor y avanzar",
+              "Aplicar conocimientos técnicos y legales para reducir accidentes",
+              "Llegar más rápido a tu destino",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué significa comprender la movilidad como compromiso social?",
+            opciones: [
+              "Respetar las normas para convivir en las vías",
+              "Conducir únicamente en carreteras principales",
+              "Usar el vehículo solo en emergencias",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cómo se define un conductor novato en Costa Rica?",
+            opciones: [
+              "Quien maneja por primera vez",
+              "Quien tiene menos de 3 años con licencia A, B1 o D",
+              "Quien nunca ha cometido infracciones",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Cuál es la prioridad al conducir según el manual?",
+            opciones: [
+              "La seguridad vial",
+              "La velocidad máxima",
+              "El ahorro de combustible",
+            ],
+            respuesta: 0,
+          },
+
+          {
+            pregunta: "¿Quién es considerado conductor profesional?",
+            opciones: [
+              "Quien conduce por diversión",
+              "Persona cuya actividad laboral principal es conducir vehículos de carga o transporte",
+              "Quien tiene más de 3 años de experiencia",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Qué caracteriza al conductor no tipificado (común)?",
+            opciones: [
+              "Tiene menos de 3 años de experiencia",
+              "Es profesional con licencia especial",
+              "Tiene más de 3 años de experiencia y no es profesional",
+            ],
+            respuesta: 2,
+          },
+          {
+            pregunta: "¿Qué significa ser un conductor no acreditado?",
+            opciones: [
+              "Manejar sin estar inscrito legalmente o sin la licencia adecuada",
+              "Conducir solo en carreteras rurales",
+              "Tener licencia vencida pero vigente en otro país",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué documentación es obligatoria portar al conducir?",
+            opciones: [
+              "Licencia, marchamo, placas y título de propiedad",
+              "Solo licencia y seguro",
+              "Únicamente placas y revisión técnica",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué implica la conducción inteligente?",
+            opciones: [
+              "Revisar constantemente el estado del vehículo y la seguridad en la vía",
+              "Conducir únicamente de día",
+              "Evitar rutas con mucho tráfico",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cuál es la responsabilidad legal del conductor?",
+            opciones: [
+              "Solo cuidar su propio vehículo",
+              "Responder por infracciones y el impacto social de los accidentes",
+              "Depender de la aseguradora para todo",
+            ],
+            respuesta: 1,
+          },
+
+          {
+            pregunta:
+              "¿Cuál de las siguientes es una acción clave para lograr movilidad segura?",
+            opciones: [
+              "Infraestructura vial segura",
+              "Conducir solo de día",
+              "Evitar rutas con tráfico",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué implica la convivencia en la conducción?",
+            opciones: [
+              "Tolerancia y respeto hacia peatones, ciclistas y conductores",
+              "Circular únicamente en carreteras principales",
+              "Ignorar a los demás usuarios de la vía",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿De qué depende la seguridad vial según el manual?",
+            opciones: [
+              "Del diseño de las vías y el comportamiento humano",
+              "De la velocidad máxima permitida",
+              "Del tipo de combustible usado",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cómo define el manual un accidente de tránsito?",
+            opciones: [
+              "Una acción culposa al transitar que causa daños o lesiones",
+              "Un evento inevitable en carretera",
+              "Un error mecánico del vehículo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué es una colisión según el manual?",
+            opciones: [
+              "Choque violento entre vehículos o contra un objeto fijo",
+              "Un roce leve entre dos autos",
+              "Un accidente causado por peatones",
+            ],
+            respuesta: 0,
+          },
+
+          {
+            pregunta: "¿Qué es un vuelco?",
+            opciones: [
+              "Choque entre dos vehículos",
+              "El vehículo pierde su posición normal y termina sobre su costado o techo",
+              "Golpear a una persona con el vehículo",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Qué significa atropello?",
+            opciones: [
+              "Golpear a una persona o animal con el vehículo",
+              "Colisión lateral entre dos autos",
+              "Pérdida de control del vehículo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cuál es la causa principal de un choque de frente?",
+            opciones: [
+              "Invasión del carril izquierdo al adelantar",
+              "Exceso de velocidad en curvas",
+              "Distracción del conductor",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué ocasiona una colisión trasera?",
+            opciones: [
+              "No guardar la distancia de seguridad, distracción o exceso de velocidad",
+              "Invasión del carril contrario",
+              "Golpear el costado de otro vehículo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué función cumplen los vehículos de emergencia?",
+            opciones: [
+              "Traslado de bienes pesados",
+              "Atender situaciones críticas",
+              "Transporte masivo de pasajeros",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Qué caracteriza a los vehículos de transporte público?",
+            opciones: [
+              "Traslado masivo de pasajeros a baja tarifa o costo",
+              "Uso personal de gasolina o eléctrico",
+              "Labores agrícolas o de construcción",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué función tienen los vehículos especiales?",
+            opciones: [
+              "Traslado masivo guiado por rieles",
+              "Labores agrícolas o de construcción",
+              "Transporte de carga peligrosa",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de vía está destinada exclusivamente para bicicletas?",
+            opciones: ["Vía compartida", "Calzada", "Ciclovía"],
+            respuesta: 2,
+          },
+
+          {
+            pregunta:
+              "¿Qué tipo de vía está destinada exclusivamente para bicicletas?",
+            opciones: ["Vía compartida", "Calzada", "Ciclovía"],
+            respuesta: 2,
+          },
+          {
+            pregunta:
+              "¿Cómo se clasifican las carreteras primarias en Costa Rica?",
+            opciones: [
+              "Conectan cabeceras cantonales",
+              "Conectan rutas nacionales con alto volumen de tránsito",
+              "Acceso directo a fincas",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de carretera conecta cabeceras cantonales importantes?",
+            opciones: ["Primaria", "Secundaria", "Terciaria"],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de camino da acceso directo a fincas y pueblos pequeños?",
+            opciones: ["Vecinal", "No clasificado", "Secundario"],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de vías públicas se encuentran dentro del cuadrante de un área urbana?",
+            opciones: ["Carreteras", "Calles", "Caminos vecinales"],
+            respuesta: 1,
+          },
+
+          {
+            pregunta: "¿Qué es la licencia de conducir?",
+            opciones: [
+              "Un permiso estatal para conducir",
+              "Un documento de identidad",
+              "Un seguro vehicular",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es la edad mínima general para obtener la licencia de conducir?",
+            opciones: ["16 años", "18 años", "21 años"],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿A qué edad se puede obtener la licencia tipo A-1?",
+            opciones: ["16 años cumplidos", "18 años", "21 años"],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué tipo de licencia corresponde a motocicletas?",
+            opciones: ["Tipo A", "Tipo C", "Tipo E"],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué tipo de licencia corresponde a camiones de carga?",
+            opciones: ["Tipo A-2 y A-3", "Tipo: B-2 y B-3", "Tipo C-1 y C-2"],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Qué se revisa en la Fase 1 de la prueba práctica?",
+            opciones: [
+              "Ejercicios con conos",
+              "Recorrido en la calle",
+              "Llantas, luces, bocina y escobillas",
+            ],
+            respuesta: 2,
+          },
+          {
+            pregunta: "¿Qué se realiza en la Fase 2 de la prueba práctica?",
+            opciones: [
+              "Recorrido en la calle",
+              "Ejercicios con conos en ambiente controlado",
+              "Revisión de documentos",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Qué ocurre en la Fase 3 de la prueba práctica?",
+            opciones: [
+              "Revisión del vehículo",
+              "Recorrido en la calle con el evaluador",
+              "Ejercicios con conos",
+            ],
+            respuesta: 1,
+          },
+
+          {
+            pregunta:
+              "¿Cuántos puntos máximos puede acumular una licencia con vigencia de 6 años?",
+            opciones: ["12 puntos", "8 puntos", "6 puntos"],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué sucede al acumular el total de puntos en la licencia, por primera vez?",
+            opciones: [
+              "Suspensión por 6 meses",
+              "Suspensión por 12 meses",
+              "Multa económica",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué se requiere para la re-acreditación del conductor, después de una suspensión?",
+            opciones: [
+              "Examen teórico",
+              "Cursos de sensibilización y trabajo comunal",
+              "Pago de multa",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué documento identifica al dueño legal de un vehículo?",
+            opciones: ["Marchamo", "Título de propiedad", "Placas metálicas"],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Qué garantiza la Inspección Técnica Vehicular (IVE)?",
+            opciones: [
+              "Condiciones mínimas de seguridad y ambientales",
+              "Derecho de circulación",
+              "Identificación del propietario",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué documento se cancela anualmente y cubre seguro obligatorio?",
+            opciones: ["Marchamo", "IVE", "Título de propiedad"],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cuántas placas metálicas debe portar un vehículo?",
+            opciones: ["Una", "Dos", "Tres"],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Dónde deben colocarse los adhesivos de la IVE (Revisión Técnica), Marchamo y sticker de placa?",
+            opciones: [
+              "En la placa trasera",
+              "En el parabrisas",
+              "En la calzada",
+            ],
+            respuesta: 1,
+          },
+
+          {
+            pregunta:
+              "¿Qué herramienta de seguridad se menciona como parte de la convivencia vial?",
+            opciones: ["La cortesía", "El cinturón de seguridad", "El casco"],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué debe respetar siempre el conductor?",
+            opciones: ["La señalización", "El clima", "El color del vehículo"],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué condición física/mental debe tener el conductor?",
+            opciones: [
+              "Estar cansado",
+              "Estar en condiciones óptimas",
+              "Estar distraído",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué acción ayuda a reducir el estrés y prevenir accidentes?",
+            opciones: [
+              "Ceder el paso y evitar maniobras bruscas",
+              "Conducir rápido",
+              "Ignorar a otros usuarios",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Quiénes son considerados usuarios vulnerables en la vía?",
+            opciones: [
+              "Peatones y ciclistas",
+              "Conductores de camiones",
+              "Pasajeros de autobús",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es la licencia para conducir motos de 0cc hasta 125cc, triciclos y cuadras de 0cc hasta 250cc, y motores eléctricos hasta 11 Kilowatts de potencia?",
+            opciones: [
+              "Licencia tipo A-1",
+              "Licencia tipo A-2",
+              "Licencia tipo A-3",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es la licencia para conducir motos de 126cc hasta 500cc, triciclos y cuadras de 250cc hasta 500cc, y motores eléctricos de 11 Kilowatts hasta 35 Kilowatts de potencia?",
+            opciones: [
+              "Licencia tipo A-1",
+              "Licencia tipo A-2",
+              "Licencia tipo A-3",
+            ],
+            respuesta: 1,
+          },
+
+          {
+            pregunta:
+              "¿Cuál es la licencia para conducir motos, triciclos y cuadras de 501cc hacia arriba, y motores eléctricos mayores a 35 Kilowatts de potencia?",
+            opciones: [
+              "Licencia tipo A-1",
+              "Licencia tipo A-2",
+              "Licencia tipo A-3",
+            ],
+            respuesta: 2,
+          },
+          {
+            pregunta:
+              "¿Cuál es la licencia para conducir vehículos de hasta 4000 KG de peso y cuadras hasta 550cc en carreteras secundarias o zonas turísticas?",
+            opciones: [
+              "Licencia tipo B-2",
+              "Licencia tipo A-2",
+              "Licencia tipo B-1",
+            ],
+            respuesta: 2,
+          },
+
+          {
+            pregunta:
+              "¿Cuál es la licencia para conducir vehículos de 4001 KG hasta 8000 KG de peso?",
+            opciones: [
+              "Licencia tipo B-2",
+              "Licencia tipo C-2",
+              "Licencia tipo A-3",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es la licencia para conducir vehículos de 8001 KG o más de peso excepto vehículos articulados?",
+            opciones: [
+              "Licencia tipo B-3",
+              "Licencia tipo C-2",
+              "Licencia tipo A-2",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es la licencia para conducir vehículos vehículos articulados?",
+            opciones: [
+              "Licencia tipo B-4",
+              "Licencia tipo C-2",
+              "Licencia tipo A-2",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cuál es la licencia para conducir taxis?",
+            opciones: [
+              "Licencia tipo B-4",
+              "Licencia tipo C-1",
+              "Licencia tipo A-2",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Cuál es la licencia para conducir busetas y/o buses?",
+            opciones: [
+              "Licencia tipo C-1",
+              "Licencia tipo C-2",
+              "Licencia tipo A-2",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Cuál es la licencia para conducir tractores de llantas?",
+            opciones: [
+              "Licencia tipo D-1",
+              "Licencia tipo D-2",
+              "Licencia tipo D-3",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cuál es la licencia para conducir tractores de oruga?",
+            opciones: [
+              "Licencia tipo D-1",
+              "Licencia tipo D-2",
+              "Licencia tipo D-3",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Cuál es la licencia para conducir cualquier otro equipo o maquinaria especial excepto tractores de llantas y orugas?",
+            opciones: [
+              "Licencia tipo D-1",
+              "Licencia tipo D-2",
+              "Licencia tipo D-3",
+            ],
+            respuesta: 2,
+          },
+          {
+            pregunta:
+              "¿Cuántos puntos se acumulan en la licencia por conducir bajo los efectos del alcohol según el Artículo 143?",
+            opciones: ["3 puntos", "6 puntos", "9 puntos"],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de infracción comete un conductor que invade el carril contrario separado por una línea de barrera continua?",
+            opciones: [
+              "Multa categoría A",
+              "Multa categoría B",
+              "Multa categoría C",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es la sanción por conducir con una licencia suspendida según el Artículo 143?",
+            opciones: [
+              "Multa categoría A",
+              "Multa categoría B",
+              "Multa categoría C",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué acción constituye una infracción categoría A?",
+            opciones: [
+              "Adelantar en zona permitida",
+              "Adelantar por el lado derecho",
+              "Adelantar con señalización adecuada",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué infracción comete un conductor que lleva niños menores de 12 años sin el dispositivo de asiento apropiado?",
+            opciones: [
+              "Multa categoría A",
+              "Multa categoría B",
+              "Multa categoría C",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de multa aplica por llevar niños menores de 5 años en una moto o bicimoto?",
+            opciones: [
+              "Multa categoría A",
+              "Multa categoría B",
+              "Multa categoría C",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué categoría de multa corresponde por no respetar la señal de Alto?",
+            opciones: [
+              "Multa categoría A",
+              "Multa categoría B",
+              "Multa categoría C",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué infracción se comete al irrespetar la luz roja de un semáforo?",
+            opciones: [
+              "Multa categoría A",
+              "Multa categoría B",
+              "Multa categoría C",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de multa recibe quien circula a 40 km/h o más sobre el límite máximo permitido?",
+            opciones: [
+              "Multa categoría A",
+              "Multa categoría B",
+              "Multa categoría C",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué sanción aplica por conducir con placas falsas o alteradas?",
+            opciones: [
+              "Multa categoría A",
+              "Multa categoría B",
+              "Multa categoría C",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué infracción se comete al dañar los dispositivos de alerta del paso del tren?",
+            opciones: [
+              "Multa categoría A",
+              "Multa categoría B",
+              "Multa categoría C",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de multa corresponde por conducir un vehículo de transporte de materiales peligrosos en violación del artículo 115?",
+            opciones: [
+              "Multa categoría A",
+              "Multa categoría B",
+              "Multa categoría C",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Cuál es el ángulo de visión periférica de un menor de edad?",
+            opciones: ["70°", "120°", "180°"],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué grupo requiere más tiempo y cortesía para cruzar la vía?",
+            opciones: [
+              "Adultos mayores y personas con discapacidad",
+              "Conductores experimentados",
+              "Animales domésticos",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué acción debe tomar el conductor ante señales de advertencia de animales?",
+            opciones: [
+              "Ignorarlas",
+              "Prestar atención para evitar accidentes",
+              "Acelerar para pasar rápido",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué color de luces rotativas identifica a las ambulancias?",
+            opciones: ["Rojo", "Azul", "Amarillo/Ámbar"],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué color de luces rotativas corresponde a los servicios policiales?",
+            opciones: ["Rojo", "Azul", "Amarillo/Ámbar"],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué debe hacer un conductor al detectar un vehículo de emergencia?",
+            opciones: [
+              "Acelerar para apartarse",
+              "Disminuir la velocidad y orillarse a la derecha",
+              "Detenerse en medio de la vía",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué vehículos tienen prioridad absoluta en cualquier momento del día?",
+            opciones: [
+              "Vehículos de emergencia",
+              "Inspectores de tránsito",
+              "Vehículos sobre rieles (trenes)",
+            ],
+            respuesta: 2,
+          },
+          {
+            pregunta:
+              "¿Qué regulación prevalece sobre cualquier otra señal en la vía?",
+            opciones: [
+              "Semáforo",
+              "Señal de Alto",
+              "Oficiales o policías de tránsito",
+            ],
+            respuesta: 2,
+          },
+          {
+            pregunta:
+              "¿Qué condición deben cumplir los vehículos de emergencia para tener prioridad?",
+            opciones: [
+              "Estar autorizados y en cumplimiento de su labor",
+              "Circular con exceso de velocidad",
+              "Usar luces azules únicamente",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué jerarquía de vías establece el manual?",
+            opciones: [
+              "Primaria sobre secundaria, secundaria sobre terciaria",
+              "Secundaria sobre primaria, terciaria sobre secundaria",
+              "Todas las vías tienen igual prioridad",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "En una intersección sin señales, ¿quién debe ceder el paso?",
+            opciones: [
+              "El vehículo que llega por la derecha",
+              "El vehículo que llega por la izquierda",
+              "El vehículo más grande",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué señal tiene prioridad sobre la señal física de Alto?",
+            opciones: ["Semáforo", "Ceda", "Inspector de tránsito"],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Quién tiene prioridad de paso, entre un vehículo con señal de Ceda y otro con señal de Alto?",
+            opciones: [
+              "El vehículo con señal de Alto",
+              "El vehículo con señal de Ceda",
+              "Ambos deben detenerse",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Quién debe ceder el paso al girar a la izquierda desde una vía principal?",
+            opciones: [
+              "El que gira a la izquierda",
+              "El que viene directo por accesos secundarios",
+              "Ambos deben detenerse",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Quién tiene prioridad en un acceso secundario?",
+            opciones: [
+              "El que gira a la izquierda",
+              "El que continúa directo",
+              "El vehículo más grande",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Por qué es importante ser cortés al conducir?",
+            opciones: [
+              "Para reducir el estrés y prevenir accidentes",
+              "Solo para ser amable",
+              "Para evitar pagar multas",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué consecuencias puede traer el estrés en carretera?",
+            opciones: [
+              "Actitudes violentas como gritos o agresiones",
+              "Mayor concentración",
+              "Mejor estado de ánimo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué acción específica de cortesía recomienda el manual?",
+            opciones: [
+              "Ceder el paso a peatones, ciclistas y motociclistas",
+              "Acelerar para no molestar",
+              "Ignorar a los demás conductores",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué significa respetar el espacio ajeno al conducir?",
+            opciones: [
+              "Mantener distancia y respetar el carril de los demás",
+              "Acelerar para ganar espacio",
+              "Usar el claxon para advertir",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de maniobra se considera peligrosa según el manual?",
+            opciones: [
+              "Cambiar de carril bruscamente en medio de una presa",
+              "Encender las luces direccionales",
+              "Reducir la velocidad gradualmente",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué debe hacer el conductor si el semáforo está en verde pero no hay espacio adelante?",
+            opciones: [
+              "Avanzar de inmediato",
+              "Esperar sin bloquear la intersección",
+              "Tocar el claxon para que los demás se muevan",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Cuáles son algunas consecuencias del mal conductor?",
+            opciones: [
+              "Lesiones físicas, problemas legales y pérdidas económicas",
+              "Mayor respeto en la vía",
+              "Menos estrés y mejor ánimo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué recuerda el manual sobre la responsabilidad en la carretera?",
+            opciones: [
+              "Que todos los usuarios deben ser responsables y respetuosos",
+              "Que solo los conductores profesionales tienen prioridad",
+              "Que los peatones no tienen deberes viales",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Dónde debe ubicarse el conductor en Costa Rica según el reglamento?",
+            opciones: [
+              "Al lado derecho del carril",
+              "Al lado izquierdo del carril",
+              "En el centro del carril",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Cómo debe mantenerse el vehículo dentro del carril?",
+            opciones: [
+              "Cerca de las líneas divisorias",
+              "Al centro del carril sin tocar las líneas",
+              "Pegado al borde derecho",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué distancia mínima debe respetarse al realizar una maniobra de reversa?",
+            opciones: ["10 metros", "25 metros", "50 metros"],
+            respuesta: 2,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de carril está destinado para vehículos que ascienden pendientes pronunciadas?",
+            opciones: [
+              "Carril de ascenso",
+              "Carril exclusivo para buses",
+              "Carril compartido",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de carril está reservado únicamente para buses?",
+            opciones: [
+              "Carril de ascenso",
+              "Carril exclusivo para buses",
+              "Carril compartido",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de carril permite el uso por varios tipos de vehículos a menos de 30 km/h?",
+            opciones: [
+              "Carril exclusivo para buses",
+              "Carril compartido",
+              "Carril de ascenso",
+            ],
+            respuesta: 1,
+          },
+
+          
+
+          {
+            pregunta: "¿Qué es el espaldón o arcén?",
+            opciones: [
+              "Área lateral de la calzada que da soporte al pavimento",
+              "Carril exclusivo para motocicletas",
+              "Zona de adelantamiento rápido",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Para qué se permite el uso del espaldón?",
+            opciones: [
+              "Peatones y emergencias o estacionamiento eventual",
+              "Adelantar vehículos lentos",
+              "Circular en horas pico",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué está estrictamente prohibido hacer en el espaldón?",
+            opciones: [
+              "Circular o adelantar, incluso en motocicleta",
+              "Detenerse en caso de emergencia",
+              "Caminar por el borde",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Quién puede cambiar el sentido de las vías de manera permanente o temporal?",
+            opciones: [
+              "Los conductores",
+              "Las autoridades de tránsito",
+              "Los vecinos de la zona",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué responsabilidad tiene el conductor ante cambios en el sentido de circulación?",
+            opciones: [
+              "Estar atento a la señalización vertical y horizontal",
+              "Seguir a otros vehículos",
+              "Ignorar los cambios temporales",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué situaciones pueden generar cambios temporales en la vía?",
+            opciones: [
+              "Fiestas, eventos especiales o arreglos en la vía",
+              "Preferencias de los conductores",
+              "Condiciones climáticas menores",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cómo se marcan los cambios temporales y desvíos?",
+            opciones: [
+              "Con conos y barreras, acompañados de oficiales de tránsito",
+              "Con luces intermitentes en los semáforos",
+              "Con anuncios en radio",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué debe hacer el conductor ante la delimitación marcada por conos en un desvío?",
+            opciones: [
+              "Respetarla estrictamente mientras dure el cambio",
+              "Ignorarla si hay prisa",
+              "Usarla como carril de adelantamiento",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué acciones deben evitarse en vías congestionadas?",
+            opciones: [
+              "Tocar la bocina innecesariamente y cambios constantes de carril",
+              "Avanzar a baja velocidad con marchas bajas",
+              "Estar atento a ciclistas y motociclistas",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué técnica de manejo se recomienda en presas?",
+            opciones: [
+              "Avanzar a baja velocidad usando marchas bajas",
+              "Acelerar de forma agresiva",
+              "Frenar bruscamente",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué no se debe hacer en una intersección aunque el semáforo esté en verde?",
+            opciones: [
+              "Bloquear el cruce si no hay espacio",
+              "Esperar sin bloquear la intersección",
+              "Avanzar lentamente",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es la regla básica para mantener una distancia segura entre vehículos?",
+            opciones: [
+              "Regla de los 3 segundos",
+              "Regla de los 5 metros",
+              "Regla de los 10 segundos",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué factores obligan a aumentar la distancia de seguridad?",
+            opciones: [
+              "Mayor velocidad, lluvia, fatiga o mal mantenimiento",
+              "Buen clima y neumáticos nuevos",
+              "Semáforo en verde",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué procedimiento se usa para aplicar la regla de los 3 segundos?",
+            opciones: [
+              "Seleccionar un punto fijo y contar 1101, 1102, 1103",
+              "Acelerar hasta alcanzar al vehículo",
+              "Usar solo el retrovisor",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué indica si llegas al punto de referencia antes de terminar el conteo, en el caso de mantener distancia con el vehículo de adelante?",
+            opciones: [
+              "Que mantienes la distancia correcta",
+              "Que estás demasiado cerca y debes aumentar la distancia",
+              "Que puedes adelantar con seguridad",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Qué ocurre con la capacidad de frenado bajo la lluvia?",
+            opciones: [
+              "Se mantiene igual",
+              "Disminuye y se debe reducir la velocidad a la mitad",
+              "Mejora por la humedad",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué sustancias en la vía afectan la distancia de seguridad?",
+            opciones: [
+              "Aceite, arena, barro o combustibles",
+              "Agua potable y hojas secas",
+              "Pintura de señalización",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué factores psicofísicos obligan a aumentar la distancia de seguridad?",
+            opciones: [
+              "Fatiga o somnolencia del conductor",
+              "Alegría y entusiasmo",
+              "Concentración elevada",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué condición del vehículo puede afectar la distancia de seguridad?",
+            opciones: [
+              "Mal estado de frenos, amortiguadores o llantas",
+              "Color de la carrocería",
+              "Cantidad de combustible",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué se recomienda en vías estrechas para mantener seguridad?",
+            opciones: [
+              "Bajar la velocidad y detenerse para ceder el paso",
+              "Acelerar para salir rápido",
+              "Circular pegado al espaldón",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿A qué distancia mínima debe proyectar su vista un conductor preventivo?",
+            opciones: ["50 metros", "100 metros", "75 metros"],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué debe vigilar un conductor en los carriles adyacentes?",
+            opciones: [
+              "Maniobras de otros conductores",
+              "Publicidad en la vía",
+              "Color de los vehículos",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué debe estar preparado para hacer ante la presencia de peatones o ciclistas?",
+            opciones: [
+              "Acelerar",
+              "Frenar ante acciones inesperadas",
+              "Ignorarlos",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Qué elementos pueden aparecer en carreteras abiertas y requieren atención?",
+            opciones: [
+              "Animales u objetos",
+              "Semáforos apagados",
+              "Publicidad vial",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué sustancias en la calzada pueden ser deslizantes?",
+            opciones: [
+              "Aceite, arena, barro o combustibles",
+              "Agua potable y hojas secas",
+              "Pintura de señalización",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué aspectos del vehículo deben revisarse antes de conducir?",
+            opciones: [
+              "Niveles de líquidos, luces, llantas y fugas",
+              "Solo el combustible",
+              "Únicamente el color de la carrocería",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Dónde deben ubicarse las mascotas durante el viaje?",
+            opciones: [
+              "En el regazo del conductor",
+              "En jaulas o con cinturones especiales en los asientos traseros",
+              "En el asiento delantero sin restricción",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Dónde debe colocarse el equipaje para mayor seguridad?",
+            opciones: [
+              "En la cajuela o espacios designados",
+              "Suelto dentro del habitáculo",
+              "En el asiento del copiloto",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué medida de seguridad deben cumplir todos los pasajeros?",
+            opciones: [
+              "Usar cinturón de seguridad",
+              "Solo los adultos deben usar cinturón",
+              "Solo los menores deben usar cinturón",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué documentación personal debe portar el conductor?",
+            opciones: [
+              "Cédula y licencia vigentes, marchamo, revisión técnica y título de propiedad",
+              "Solo la licencia de conducir",
+              "Pasaporte y tarjeta de crédito",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Por qué mantener una buena actitud al conducir es una medida de seguridad?",
+            opciones: [
+              "Porque reduce el estrés y previene conflictos",
+              "Porque mejora la velocidad del vehículo",
+              "Porque evita pagar marchamo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué beneficio aporta una actitud positiva en la vía?",
+            opciones: [
+              "Protección mutua entre usuarios",
+              "Mayor consumo de combustible",
+              "Menor concentración",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cada cuánto se recomienda hacer una pausa activa en trayectos largos?",
+            opciones: ["Cada hora", "Cada dos horas", "Cada cuatro horas"],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Qué acciones se recomiendan durante una pausa activa?",
+            opciones: [
+              "Caminar, estirarse, hidratarse y respirar",
+              "Dormir en el vehículo",
+              "Acelerar para recuperar tiempo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué beneficio general aportan las pausas activas?",
+            opciones: [
+              "Mejoran la concentración y previenen el agotamiento físico",
+              "Aumentan la velocidad de reacción",
+              "Permiten conducir más horas sin descanso",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué aspectos del vehículo deben revisarse antes de iniciar un viaje?",
+            opciones: [
+              "Aceite, frenos, luces, llantas y fugas",
+              "Solo el combustible",
+              "Únicamente el color de la carrocería",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué debe evaluar el conductor antes de salir?",
+            opciones: [
+              "Su estado físico y emocional",
+              "El clima únicamente",
+              "La música del viaje",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué se recomienda en la planificación de la ruta?",
+            opciones: [
+              "Conocer el camino y evitar viajar de noche si eres principiante",
+              "Seguir a otros vehículos",
+              "Ignorar el clima",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué medida de seguridad deben cumplir los pasajeros?",
+            opciones: [
+              "Todos usar cinturón y menores en dispositivos de retención infantil",
+              "Solo los adultos usar cinturón",
+              "Solo los menores usar cinturón",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Dónde deben ubicarse las mascotas durante el viaje?",
+            opciones: [
+              "En el regazo del conductor",
+              "En jaulas o con cinturones especiales atrás",
+              "En el asiento delantero sin restricción",
+            ],
+            respuesta: 1,
+          },
+          {
+            pregunta: "¿Dónde debe colocarse el equipaje para mayor seguridad?",
+            opciones: [
+              "En el maletero o espacios designados",
+              "Suelto dentro del habitáculo",
+              "En el asiento del copiloto",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué documentación debe portar el conductor?",
+            opciones: [
+              "Cédula, licencia, marchamo, RITEVE y título de propiedad vigentes",
+              "Solo la licencia de conducir",
+              "Pasaporte y tarjeta de crédito",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué actitud se recomienda mantener durante el viaje?",
+            opciones: [
+              "Actitud positiva y calma",
+              "Estrés y prisa",
+              "Indiferencia",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cada cuánto se recomienda hacer pausas activas en viajes largos?",
+            opciones: ["Cada hora", "Cada dos horas", "Cada cuatro horas"],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Cuál es el objetivo principal del capítulo de señalamiento vial?",
+            opciones: [
+              "Diferenciar las señales según su funcionalidad y clasificación",
+              "Aprender a conducir en presas",
+              "Revisar el estado del vehículo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué tipos de señales de tránsito se incluyen en el manual?",
+            opciones: [
+              "Verticales, horizontales, luminosas, sonoras y manuales",
+              "Solo verticales y horizontales",
+              "Únicamente luminosas",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué son las señales de tránsito según el manual?",
+            opciones: [
+              "Normas que ordenan el espacio vial",
+              "Decoraciones en la carretera",
+              "Publicidad vial",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué garantizan las señales de tránsito?",
+            opciones: [
+              "Convivencia y desplazamiento seguro de conductores, pasajeros y peatones",
+              "Mayor velocidad en la vía",
+              "Menor consumo de combustible",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué clasificación tienen las señales verticales?",
+            opciones: [
+              "Reglamentación, prevención e información",
+              "Horizontales y manuales",
+              "Sonoras y luminosas",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Por qué respetar las señales de tránsito es una obligación?",
+            opciones: [
+              "Porque lo exige la ley y asegura la integridad de las personas",
+              "Porque mejora la estética de la carretera",
+              "Porque evita pagar marchamo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cómo funcionan las señales de tránsito dentro del sistema vial?",
+            opciones: [
+              "Como un lenguaje que transmite mensajes vitales",
+              "Como decoraciones en la vía",
+              "Como publicidad para conductores",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué tipo de información brindan las señales de tránsito?",
+            opciones: [
+              "Datos sobre el camino y elementos de interés",
+              "Información sobre precios de combustible",
+              "Publicidad de comercios locales",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué aspectos ayudan a reconocer las señales de tránsito?",
+            opciones: [
+              "Medidas de conducción segura, prioridades de paso y riesgos en la carretera",
+              "El color de los vehículos",
+              "La cantidad de carriles disponibles",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es uno de los objetivos principales al estudiar el señalamiento vial?",
+            opciones: [
+              "Identificar las señales y comprender su significado",
+              "Aprender a reparar vehículos",
+              "Conocer únicamente las señales luminosas",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué objetivo busca aplicar correctamente el manual?",
+            opciones: [
+              "Las normas relacionadas con las señales en distintas situaciones",
+              "El uso de bocinas en presas",
+              "La velocidad máxima en autopistas",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué impacto tiene el cumplimiento de las leyes de señalamiento?",
+            opciones: [
+              "Mejora la seguridad vial",
+              "Aumenta el consumo de combustible",
+              "Reduce la cantidad de señales en la vía",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué relación existe entre identificar las señales y la conducción segura?",
+            opciones: [
+              "Permite anticipar riesgos y tomar decisiones correctas",
+              "Solo sirve para aprobar el examen teórico",
+              "No tiene relación directa",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuáles son los tipos principales de señales de tránsito?",
+            opciones: [
+              "Verticales, horizontales, luminosas, sonoras y manuales",
+              "Solo verticales y horizontales",
+              "Luminosas y sonoras únicamente",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué función tienen las señales verticales de reglamentación?",
+            opciones: [
+              "Indicar obligaciones, prohibiciones o normativas",
+              "Advertir sobre peligros",
+              "Orientar con datos de utilidad",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué forma y color suelen tener las señales de prevención?",
+            opciones: [
+              "Romboidales de color amarillo",
+              "Circulares con borde rojo",
+              "Rectangulares de color azul",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué colores se utilizan en las señales verticales de información?",
+            opciones: [
+              "Azul, verde o café",
+              "Rojo y amarillo",
+              "Blanco y negro",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué indica la señalización horizontal de color amarillo?",
+            opciones: [
+              "Separar carriles con sentidos opuestos y prohibición de estacionar en los bordes de la acera",
+              "Separar carriles en la misma dirección",
+              "Zonas de estacionamiento para personas con discapacidad",
+            ],
+            respuesta: 0,
+          },
+
+          {
+            pregunta: "¿Qué indica la señalización horizontal de color azul?",
+            opciones: [
+              "Zonas de estacionamiento exclusivo para personas con discapacidad",
+              "Separación de carriles en la misma dirección",
+              "Prohibición de estacionamiento en bordillos",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué uso tiene la señalización horizontal de color verde?",
+            opciones: [
+              "Espacios compartidos con ciclistas",
+              "Separación de carriles en la misma dirección",
+              "Zonas de estacionamiento exclusivo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué indica una línea de centro continua?",
+            opciones: [
+              "Que no permite adelantar ni pasarse de carril",
+              "Que permite adelantar",
+              "Que separa carriles en la misma dirección",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué significa una línea de centro discontinua?",
+            opciones: [
+              "Permite el adelantamiento y/o pasarse de carril",
+              "Prohíbe el adelantamiento",
+              "Indica zona de estacionamiento",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué indica una línea amarilla continua?",
+            opciones: [
+              "Prohibición estricta de adelantar",
+              "Separación de carriles en la misma dirección",
+              "Zona de paso peatonal",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué función cumple la línea de carril?",
+            opciones: [
+              "Canalizar y ordenar carriles en el mismo sentido",
+              "Separar carriles con sentidos opuestos",
+              "Indicar zonas de estacionamiento",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué función cumple la línea de borde?",
+            opciones: [
+              "Separar la calzada del espaldón y servir de guía",
+              "Indicar zonas de paso peatonal",
+              "Prohibir adelantamientos",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué indica la línea de parada?",
+            opciones: [
+              "El lugar exacto donde detenerse ante semáforo, Alto o Ceda",
+              "Zona de estacionamiento",
+              "Carril exclusivo para buses",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué representa la zona de paso peatonal?",
+            opciones: [
+              "Facilita el cruce de peatones en intersecciones",
+              "Indica carril reversible",
+              "Prohíbe estacionar en bordillos",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué significa el cajón o caja amarilla en una intersección?",
+            opciones: [
+              "Prohibición de bloquear la intersección aunque el semáforo esté en verde",
+              "Zona exclusiva para ciclistas",
+              "Carril de ascenso",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué indica el carril exclusivo demarcado con un rombo blanco?",
+            opciones: [
+              "Uso exclusivo para transporte público en el caso de los buses en horarios regulados",
+              "Carril para ciclistas",
+              "Carril de adelantamiento",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué función cumple el carril central de giro a la izquierda?",
+            opciones: [
+              "Permitir maniobrar hacia la izquierda con seguridad",
+              "Servir para adelantar vehículos",
+              "Ser usado como carril de tránsito continuo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es la función principal de los reductores de velocidad?",
+            opciones: [
+              "Obligar a respetar los límites de velocidad",
+              "Decorar el pavimento",
+              "Separar carriles en la misma dirección",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cómo se conoce popularmente el reductor tipo lomo?",
+            opciones: ["Muerto", "Dragón", "Paso elevado"],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué efecto producen las bandas alertadoras al pasar sobre ellas?",
+            opciones: [
+              "Generan vibración",
+              "Aumentan la velocidad",
+              "Iluminan la vía",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué son los dientes de dragón?",
+            opciones: [
+              "Pintura que alerta sobre una condición particular en la vía",
+              "Un tipo de reductor físico",
+              "Señales verticales de prevención",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué característica tiene el paso peatonal elevado?",
+            opciones: [
+              "Es una plataforma a nivel de acera para el cruce de personas",
+              "Es un carril exclusivo para buses",
+              "Es una línea amarilla continua",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es el propósito preventivo de los reductores de velocidad?",
+            opciones: [
+              "Que el conductor disminuya la velocidad por condiciones específicas del entorno vial",
+              "Separar carriles en sentidos opuestos",
+              "Facilitar el estacionamiento en bordillos",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué función cumplen las señales luminosas?",
+            opciones: [
+              "Brindan información importante a conductores y peatones",
+              "Sirven como decoración en la vía",
+              "Indican zonas de estacionamiento",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué indica la luz roja en un semáforo vehicular?",
+            opciones: ["Detenerse", "Continuar", "Aviso de cambio"],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué significa la luz amarilla en un semáforo vehicular?",
+            opciones: [
+              "Aviso de cambio a rojo",
+              "Continuar sin detenerse",
+              "Cruce peatonal",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué indica la luz verde en un semáforo vehicular?",
+            opciones: ["Continuar", "Detenerse", "Cruce peatonal prohibido"],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué indica el semáforo peatonal en verde?",
+            opciones: ["Pase", "No pase", "Cruce exclusivo para ciclistas"],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué indica el semáforo peatonal en rojo?",
+            opciones: ["No pase", "Pase", "Cruce exclusivo para buses"],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué función tienen las señales luminosas transitorias?",
+            opciones: [
+              "Informar sobre cierres de carril o desvíos temporales",
+              "Indicar límites de velocidad permanentes",
+              "Separar carriles en la misma dirección",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué función tienen las señales sonoras?",
+            opciones: [
+              "Advertir sobre riesgos mediante sonidos",
+              "Separar carriles en la vía",
+              "Indicar zonas de estacionamiento",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué ejemplos de señales sonoras existen?",
+            opciones: [
+              "Sirenas de emergencias, pitos de tren u oficiales de tránsito, sonidos en semáforos peatonales",
+              "Luces de semáforos",
+              "Gestos de ciclistas",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Para quién son útiles los sonidos en semáforos peatonales?",
+            opciones: [
+              "Personas no videntes",
+              "Conductores de buses",
+              "Ciclistas en carriles exclusivos",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué son las señales manuales?",
+            opciones: [
+              "Gestos realizados por oficiales de tránsito o ciclistas",
+              "Luces intermitentes en semáforos",
+              "Mensajes grabados en altavoces",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué función cumplen las señales manuales en vías congestionadas?",
+            opciones: [
+              "Regular el tránsito mediante gestos",
+              "Indicar zonas de estacionamiento",
+              "Separar carriles en la misma dirección",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es la velocidad mínima establecida en autopistas cuando no hay señalización?",
+            opciones: ["30 km/h", "50 km/h", "60 km/h"],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Cuál es el límite máximo de velocidad en zonas urbanas o de alta densidad?",
+            opciones: ["40 km/h", "50 km/h", "60 km/h"],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Cuál es el límite máximo de velocidad donde no hay demarcación?",
+            opciones: ["50 km/h", "60 km/h", "70 km/h"],
+            respuesta: 1,
+          },
+          {
+            pregunta:
+              "¿Cuál es el límite de velocidad en zonas escolares o centros de salud con estudiantes presentes?",
+            opciones: ["25 km/h", "40 km/h", "50 km/h"],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué sanción se aplica por el 'efecto mirón' si un conductor reduce la velocidad para observar un accidente y provoca congestión?",
+            opciones: [
+              "Multa de categoría E",
+              "Multa de categoría C",
+              "No se aplica sanción",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Por qué es importante conocer el funcionamiento y las partes del vehículo?",
+            opciones: [
+              "Para conducir de forma segura y responsable",
+              "Para decorar el automóvil",
+              "Para aumentar la velocidad máxima",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cuál es la función del mantenimiento preventivo?",
+            opciones: [
+              "Reducir imprevistos y fallas mecánicas en carretera",
+              "Mejorar la estética del vehículo",
+              "Evitar pagar marchamo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué significa tener dominio del entorno como conductor?",
+            opciones: [
+              "Tomar decisiones informadas y maniobrar con precisión",
+              "Conducir más rápido que los demás",
+              "Ignorar las señales de tránsito",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué objetivo busca el capítulo 3 respecto a mandos y controles?",
+            opciones: [
+              "Conocer ubicación y función de elementos de visibilidad y control",
+              "Aprender a reparar motores",
+              "Identificar colores de la carrocería",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué sistemas se deben reconocer y mantener según el capítulo?",
+            opciones: [
+              "Sistemas de frenos y llantas",
+              "Sistema de sonido",
+              "Sistema de aire acondicionado",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué importancia tiene el mantenimiento de la transmisión?",
+            opciones: [
+              "Garantizar seguridad y prolongar la vida útil del vehículo",
+              "Mejorar la velocidad máxima",
+              "Reducir el consumo de combustible únicamente",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cuál es el tema central del capítulo 3?",
+            opciones: [
+              "Seguridad activa y pasiva",
+              "Decoración del vehículo",
+              "Publicidad vial",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué información muestra el panel de instrumentos del vehículo?",
+            opciones: [
+              "Velocidad, revoluciones del motor y temperatura",
+              "Solo el nivel de combustible",
+              "Únicamente la hora y fecha",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué color en el panel indica que se debe atender de inmediato?",
+            opciones: ["Rojo", "Verde", "Amarillo (ámbar)"],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué color en el panel indica aspectos informativos?",
+            opciones: ["Verde", "Rojo", "Amarillo (ámbar)"],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué color en el panel indica que se debe atender al detenerse?",
+            opciones: ["Amarillo (ámbar)", "Rojo", "Verde"],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué debe hacer el conductor si una luz permanece encendida después de arrancar?",
+            opciones: [
+              "Prestar atención inmediata al posible fallo y consultar con su mecánico de confianza",
+              "Ignorarla",
+              "Apagar el motor y continuar el viaje",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué mide el tacómetro?",
+            opciones: [
+              "La velocidad de rotación del motor en revoluciones por minuto (RPM)",
+              "La temperatura del motor",
+              "El nivel de combustible",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué indica el nivel de combustible cuando se enciende una luz ámbar o amarilla?",
+            opciones: [
+              "Que el nivel es muy bajo",
+              "Que el tanque está lleno",
+              "Que hay un fallo eléctrico",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué debe hacer el conductor si la temperatura del motor llega al área roja cerca de la letra H?",
+            opciones: [
+              "Detener el vehículo de inmediato para revisión",
+              "Continuar el viaje",
+              "Acelerar para enfriar el motor",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué indica el símbolo de la batería en el panel?",
+            opciones: [
+              "Si el alternador está cargando la batería",
+              "El nivel de combustible",
+              "La temperatura del motor",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cuál es la función del alternador en el vehículo?",
+            opciones: [
+              "Generar energía para recargar la batería y alimentar los sistemas eléctricos",
+              "Medir la velocidad del motor",
+              "Regular la temperatura del motor",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué muestra el velocímetro?",
+            opciones: [
+              "La velocidad a la que se mueve el vehículo",
+              "La distancia recorrida",
+              "El nivel de combustible",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué exige la Ley 9078 en Costa Rica respecto al velocímetro?",
+            opciones: [
+              "Que esté en kilómetros por hora (km/h)",
+              "Que esté en millas por hora (mph)",
+              "Que muestre solo la velocidad máxima",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué función cumple el velocímetro en la conducción?",
+            opciones: [
+              "Ayuda a mantener una conducción segura y cumplir límites de velocidad",
+              "Indica el estado de la batería",
+              "Mide las revoluciones del motor",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué mide el odómetro o cuentakilómetros?",
+            opciones: [
+              "La distancia total recorrida por el automóvil",
+              "La velocidad del vehículo",
+              "La temperatura del motor",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué utilidad tiene el odómetro?",
+            opciones: [
+              "Calcular rendimiento del combustible y programar mantenimientos",
+              "Medir la velocidad máxima",
+              "Indicar el estado de la batería",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuál es la diferencia práctica entre velocímetro y odómetro?",
+            opciones: [
+              "El velocímetro indica qué tan rápido vas, el odómetro cuánto ha recorrido el vehículo",
+              "Ambos miden la velocidad",
+              "Ambos miden la distancia recorrida",
+            ],
+            respuesta: 0,
+          },
+        ],
+        moto: [
+          {
+            pregunta: "¿Qué equipo de seguridad es obligatorio?",
+            opciones: ["Casco", "Guantes", "Botas"],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cuál es la posición correcta en la vía?",
+            opciones: [
+              "Centro del carril",
+              "Orilla derecha",
+              "Orilla izquierda",
+            ],
+            respuesta: 0,
+          },
+        ],
+        transporte_público: [
+          {
+            pregunta: "¿Qué equipo de seguridad es obligatorio?",
+            opciones: ["Casco", "Guantes", "Botas"],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Cuál es la posición correcta en la vía?",
+            opciones: [
+              "Centro del carril",
+              "Orilla derecha",
+              "Orilla izquierda",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué indican las señales de alerta en el vehículo?",
+            opciones: [
+              "Informan sobre sistemas activados o fallos",
+              "Sirven como decoración",
+              "Indican la velocidad máxima",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué símbolos pueden aparecer cuando el freno de mano está activado?",
+            opciones: [
+              "Círculo con signo de exclamación, 'P' de parking o la palabra 'BRAKE'",
+              "Un triángulo verde",
+              "Una flecha azul",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué alerta aparece si alguna puerta, capó o cajuela no están cerrados correctamente?",
+            opciones: ["Puertas abiertas", "Cinturón de seguridad", "Airbag"],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué indica la señal de cinturón de seguridad?",
+            opciones: [
+              "Que algún ocupante no se ha colocado el cinturón",
+              "Que el vehículo está en movimiento",
+              "Que las luces están encendidas",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué significa la activación del sistema de airbag en el panel?",
+            opciones: [
+              "Que alguna bolsa de aire tiene un problema y requiere mantenimiento",
+              "Que el cinturón está mal colocado",
+              "Que el motor está apagado",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué función tiene la luz de posición?",
+            opciones: [
+              "Indicar que el vehículo está presente",
+              "Iluminar largas distancias",
+              "Advertir sobre un frenazo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué diferencia hay entre luz baja y luz alta?",
+            opciones: [
+              "La luz baja es estándar para conducción nocturna, la alta tiene mayor alcance en zonas oscuras",
+              "Ambas iluminan igual",
+              "La luz alta solo se usa en ciudad",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué función cumplen las luces intermitentes de emergencia?",
+            opciones: [
+              "Advertir sobre una detención forzada o peligro",
+              "Indicar un giro",
+              "Iluminar el camino en la noche",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué indican las luces direccionales?",
+            opciones: [
+              "El giro que el vehículo se dispone a realizar ya sea; izqierda o derecha",
+              "Que el vehículo está detenido",
+              "Que el motor está apagado",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué indica la palanca de cambios?",
+            opciones: [
+              "La marcha en la que se encuentra el vehículo",
+              "La velocidad máxima del motor",
+              "El nivel de combustible",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Dónde suele ubicarse la palanca de cambios?",
+            opciones: [
+              "Entre los asientos delanteros o junto al volante",
+              "En el maletero",
+              "En el tablero de instrumentos",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Cuántas marchas generalmente, suelen presentar las transmisiones manuales?",
+            opciones: ["5 o 6 marchas", "2 marchas", "10 marchas"],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué significa la posición P en una transmisión automática?",
+            opciones: [
+              "Parking: estacionar y sacar la llave",
+              "Potencia: subir pendientes",
+              "Paso: avanzar lentamente",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué función cumple la posición R en una transmisión automática?",
+            opciones: [
+              "Permite realizar maniobras en reversa",
+              "Permite estacionar el vehículo",
+              "Permite avanzar hacia adelante en la carretera",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué significa la posición D en una transmisión automática?",
+            opciones: ["Drive: avanzar", "Detenerse", "Descender pendientes"],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué utilidad tiene la posición L1 en una transmisión automática?",
+            opciones: [
+              "Ofrece mayor potencia para pendientes fuertes",
+              "Sirve para estacionar",
+              "Indica que el motor está apagado",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué función cumple el modo S en una transmisión automática?",
+            opciones: [
+              "Mantiene marchas cortas para dar potencia en curvas",
+              "Sirve para estacionar",
+              "Indica que el vehículo está detenido",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta:
+              "¿Qué utilidad tiene la posición L2 en una transmisión automática?",
+            opciones: [
+              "Mayor potencia en pendientes menos pronunciadas",
+              "Avanzar en carretera",
+              "Estacionar el vehículo",
+            ],
+            respuesta: 0,
+          },
+          {
+            pregunta: "¿Qué permite la palanca de cambios al conductor?",
+            opciones: [
+              "Seleccionar marchas específicas para aprovechar mejor el motor",
+              "Encender las luces",
+              "Regular la temperatura del motor",
+            ],
+            respuesta: 0,
+          },
+        ],
+      };
+
+      let preguntas = [];
+      let indice = 0;
+      let correctas = 0;
+      let incorrectas = 0;
+      let tiempo = 50 * 60;
+      let temporizador;
+
+      function iniciarExamen() {
+        const tipo = document.getElementById("manual").value;
+        preguntas = banco[tipo].sort(() => Math.random() - 0.5).slice(0, 40);
+        indice = 0;
+        correctas = 0;
+        incorrectas = 0;
+        tiempo = 50 * 60;
+        document.getElementById("final").innerHTML = "";
+        mostrarPregunta();
+        actualizarScore();
+        clearInterval(temporizador);
+        temporizador = setInterval(actualizarTimer, 1000);
+      }
+
+      function mostrarPregunta() {
+        if (indice >= preguntas.length) {
+          finalizarExamen();
+          return;
+        }
+        const q = preguntas[indice];
+        const quizDiv = document.getElementById("quiz");
+        quizDiv.innerHTML = `
+        <div class="pregunta">
+          <p>${q.pregunta}</p>
+          <button onclick="leerPregunta()">🔊 Leer</button>
+          <div class="opcion rojo" onclick="verificarRespuesta(0)">${q.opciones[0]}</div>
+          <div class="opcion verde" onclick="verificarRespuesta(1)">${q.opciones[1]}</div>
+          <div class="opcion azul" onclick="verificarRespuesta(2)">${q.opciones[2]}</div>
+        </div>
+      `;
+      }
+
+      function verificarRespuesta(opcion) {
+        // detener lectura en curso
+        window.speechSynthesis.cancel();
+
+        const q = preguntas[indice];
+        if (opcion === q.respuesta) {
+          correctas++;
+          reproducirSonido("correct.ogg");
+          document.getElementById("quiz").innerHTML +=
+            `<div class="correcto">✅ Correcto</div>`;
+        } else {
+          incorrectas++;
+          reproducirSonido("wrong.ogg");
+          document.getElementById("quiz").innerHTML +=
+            `<div class="incorrecto">❌ Incorrecto</div>`;
+        }
+        indice++;
+        actualizarScore();
+        setTimeout(mostrarPregunta, 1000);
+      }
+
+      function actualizarScore() {
+        document.getElementById("score").innerHTML =
+          `Correctas: ${correctas} | Incorrectas: ${incorrectas}`;
+      }
+
+      function finalizarExamen() {
+        clearInterval(temporizador);
+        const resultado = correctas >= 28 ? "🎉 ¡Aprobado!" : "❌ Reprobado";
+        document.getElementById("final").innerHTML =
+          `Tu nota: ${correctas}/40<br>${resultado}`;
+        document.getElementById("quiz").innerHTML = "";
+      }
+
+      function actualizarTimer() {
+        if (tiempo <= 0) {
+          finalizarExamen();
+          return;
+        }
+        const min = Math.floor(tiempo / 60);
+        const seg = tiempo % 60;
+        document.getElementById("timer").innerHTML =
+          `⏱️ Tiempo restante: ${min}:${seg < 10 ? "0" + seg : seg}`;
+        tiempo--;
+      }
+
+      function leerPregunta() {
+        const q = preguntas[indice];
+        const texto =
+          q.pregunta +
+          ". Opciones: Rojo " +
+          q.opciones[0] +
+          ", Verde " +
+          q.opciones[1] +
+          ", Azul " +
+          q.opciones[2];
+        const speech = new SpeechSynthesisUtterance(texto);
+        speech.lang = "es-ES";
+        window.speechSynthesis.speak(speech);
+      }
+
+      function reproducirSonido(archivo) {
+        const audio = new Audio(archivo);
+        audio.play();
+      }
+
+      // Rotating ads
+      const adImages = [
+        "clases_manejo.jpg",
+        "Espanol.jpg",
+        "impresiones.jpg",
+        "LAL.jpg",
+        "curriculo.jpg",
+        "ejercicios_interactivos.png",
+        "necesita_pagina_web.png",
+        "sabe_ingles.jpg",
+      ];
+      let adIndex = 0;
+      function rotateAds() {
+        adIndex = (adIndex + 1) % adImages.length;
+        const adImg = document.getElementById("adImage");
+        adImg.style.opacity = 0; // transición suave
+        setTimeout(() => {
+          adImg.src = adImages[adIndex];
+          adImg.alt = `Ad ${adIndex + 1}`;
+          adImg.style.opacity = 1;
+        }, 500);
+      }
+      setInterval(rotateAds, 4000);
+
+      // Dark theme toggle
+      function toggleTheme() {
+        document.body.classList.toggle("dark");
+      }
+    </script>
+  </body>
+</html>
